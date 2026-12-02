@@ -23,14 +23,6 @@ ecommerce-api-framework/
 └── docs/allure.md          # Guía de reportes Allure
 ```
 
-## Cómo funciona el login reutilizable
-
-1. `anon_request`: contexto de Playwright **sin** token (para probar login y negativos).
-2. `auth_session` (scope `session`): hace `POST auth/login` **una sola vez** por corrida y guarda `token` y `userId`.
-3. `api_request` (scope `session`): nuevo contexto con `Authorization: <token>` en `extra_http_headers`,
-   así cada cliente (`product_client`, `cart_client`, `order_client`) ya va autenticado sin repetir código.
-
-> Esta API espera el token "crudo" en `Authorization` (sin `Bearer`).
 
 ## Setup
 
@@ -40,7 +32,6 @@ pip install -r requirements.txt
 cp .env.example .env      # completa USER_EMAIL y USER_PASSWORD de tu cuenta de prueba
 ```
 
-No hace falta `playwright install`: las pruebas de API no abren navegador.
 
 ## Ejecución
 
@@ -51,8 +42,6 @@ pytest -m "auth and negative"
 pytest tests/api/test_orders.py -v
 ```
 
-Si faltan `USER_EMAIL` / `USER_PASSWORD`, los tests que necesitan sesión se marcan como **skipped** (no fallan).
-En CI, define esas variables como secretos del pipeline; tienen prioridad sobre el `.env`.
 
 ## Reportes Allure
 
@@ -60,10 +49,11 @@ En CI, define esas variables como secretos del pipeline; tienen prioridad sobre 
 pytest
 allure serve reports/allure-results
 ```
-Guía completa (instalación de Java y CLI, historial, troubleshooting): [docs/allure.md](docs/allure.md).
 
-## Próximos pasos sugeridos
+## Próximas implementaciones
 
-- Validación de contratos con JSON Schema / Pydantic por endpoint.
-- Ejecución en paralelo (`pytest-xdist`, un login por worker).
-- Capa UI reutilizando `auth_session`: inyectar el token en `localStorage` del navegador para saltar el login de UI.
+'''
+Automatización UI Frontend
+CI/CD Github actions
+
+

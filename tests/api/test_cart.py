@@ -6,6 +6,7 @@ pytestmark = [pytest.mark.cart, allure.epic("API E-commerce"), allure.feature("C
 
 @pytest.mark.smoke
 @allure.severity(allure.severity_level.CRITICAL)
+@allure.title("Agregar y eliminar producto del carrito")
 def test_agregar_y_eliminar_producto_del_carrito(cart_client, auth_session, any_product):
     user_id, product_id = auth_session.user_id, any_product["_id"]
 

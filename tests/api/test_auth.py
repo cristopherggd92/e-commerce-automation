@@ -11,7 +11,7 @@ pytestmark = [pytest.mark.auth, allure.epic("API E-commerce"), allure.feature("A
 @pytest.mark.smoke
 @pytest.mark.auth
 @allure.severity(allure.severity_level.CRITICAL)
-@allure.title("TC_AUTH-01 Login exitoso devuelve token y userId")
+@allure.title("Login exitoso devuelve token y userId")
 def test_login_exitoso_devuelve_token_y_user_id(auth_client, credentials):
     response = auth_client.login(credentials["email"], credentials["password"])
 
@@ -25,7 +25,7 @@ def test_login_exitoso_devuelve_token_y_user_id(auth_client, credentials):
 @pytest.mark.smoke
 @pytest.mark.auth
 @allure.severity(allure.severity_level.CRITICAL)
-@allure.title("TC_AUTH-02 Token de sesión permite consumir endpoint protegido")
+@allure.title("Token de sesión permite consumir endpoint protegido")
 def test_token_de_sesion_permite_consumir_endpoint_protegido(auth_session, product_client):
     response = product_client.get_all()
     assert response.status == 200
@@ -38,7 +38,7 @@ def test_token_de_sesion_permite_consumir_endpoint_protegido(auth_session, produ
     [(email, pwd) for _, email, pwd in INVALID_LOGIN_CASES],
     ids=[case_id for case_id, *_ in INVALID_LOGIN_CASES],
 )
-@allure.title("TC_AUTH-03 Login inválido es rechazado")
+@allure.title("Login inválido es rechazado")
 def test_login_invalido_es_rechazado(auth_client, credentials, email, password):
     email = credentials["email"] if email is None else email
 
@@ -50,7 +50,7 @@ def test_login_invalido_es_rechazado(auth_client, credentials, email, password):
 
 @pytest.mark.negative
 @pytest.mark.auth
-@allure.title("TC_AUTH-04 Endpoint protegido sin token es rechazado")
+@allure.title("Endpoint protegido sin token es rechazado")
 def test_endpoint_protegido_sin_token_es_rechazado(anon_request):
     response = BaseClient(anon_request).post(Endpoints.ALL_PRODUCTS, json={"productName": ""})
     assert response.status == 401
@@ -58,7 +58,7 @@ def test_endpoint_protegido_sin_token_es_rechazado(anon_request):
 
 @pytest.mark.negative
 @pytest.mark.auth
-@allure.title("TC_AUTH-05 Endpoint protegido con token inválido es rechazado")
+@allure.title("Endpoint protegido con token inválido es rechazado")
 def test_endpoint_protegido_con_token_invalido_es_rechazado(anon_request):
     response = BaseClient(anon_request).post(
         Endpoints.ALL_PRODUCTS,
